@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="en-GB">
+<html lang="en-US">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="artifact-type" content="narrative">
   <meta name="design-style" content="carbon">
-  <title>HTML Language Guide &amp; Visual Reference</title>
+  <title>HTML Language</title>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&family=IBM+Plex+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&display=swap" rel="stylesheet">
   <style>
     :root {
@@ -58,7 +58,7 @@
       --syn-entity: #9f1853;
       --syn-comment: #6f6f6f;
 
-      /* Standard 16 HTML Colour Swatch Tokens (Part 1 Reference) */
+      /* Standard 16 HTML Color Swatch Tokens (Part 1 Reference) */
       --swatch-darkgray: #A9A9A9;
       --swatch-black: #000000;
       --swatch-blue: #0000FF;
@@ -118,6 +118,38 @@
       --dur-long: 420ms;
     }
 
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --background: #161616;
+      --surface-container-low: #262626;
+      --surface-container: #262626;
+      --surface-container-high: #393939;
+      --on-surface: #f4f4f4;
+      --on-surface-variant: #c6c6c6;
+      --outline: #8d8d8d;
+      --outline-variant: #393939;
+      --primary: #78a9ff;
+      --primary-hover: #a6c8ff;
+      --on-primary: #001d6c;
+      --primary-container: #002d9c;
+      --on-primary-container: #d0e2ff;
+      --secondary: #a8a8a8;
+      --tertiary: #42be65;
+      --error: #ff8389;
+      --on-error: #161616;
+      --positive: #42be65;
+      --positive-bg: #044317;
+      --warning: #f1c21b;
+      --warning-bg: #3c2f00;
+      --error-bg: #520408;
+      --focus: #78a9ff;
+      --syn-tag: #78a9ff;
+      --syn-attr: #be95ff;
+      --syn-val: #42be65;
+      --syn-entity: #ff7eb6;
+      --syn-comment: #a8a8a8;
+    }
+
     /* Base reset */
     *, *::before, *::after { box-sizing: border-box; }
     html, body {
@@ -132,6 +164,73 @@
       -webkit-font-smoothing: antialiased;
     }
     header { position: static !important; }
+
+    .page-controls {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: var(--space-sm) var(--space-lg);
+      border-bottom: var(--rule);
+      background: var(--background);
+    }
+    .page-control-btn {
+      min-height: 40px;
+      padding: var(--space-xs) var(--space-md);
+      border: 1px solid var(--outline);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      cursor: pointer;
+    }
+    .page-control-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    .page-control-btn[aria-pressed="true"] {
+      border-color: var(--primary);
+      border-bottom-width: 3px;
+      font-weight: 600;
+    }
+    @media (max-width: 640px) {
+      .page-controls {
+        justify-content: center;
+        padding: var(--space-sm) 12px;
+      }
+      .page-control-btn {
+        flex: 1 1 auto;
+      }
+    }
+    html[dir="rtl"] body {
+      text-align: right;
+      font-family: Tahoma, Arial, sans-serif;
+    }
+    html[dir="rtl"] .side-index {
+      border-right: 0;
+      border-left: var(--rule);
+      padding-right: 0;
+      padding-left: var(--space-md);
+    }
+    html[dir="rtl"] .side-nav-link {
+      border-left: 0;
+      border-right: 2px solid transparent;
+    }
+    html[dir="rtl"] .side-nav-link.is-active { border-right: var(--indicator); }
+    html[dir="rtl"] .callout {
+      border-left: 0;
+      border-right: var(--indicator-left);
+    }
+    html[dir="rtl"] pre,
+    html[dir="rtl"] code,
+    html[dir="rtl"] textarea,
+    html[dir="rtl"] .line-numbers {
+      direction: ltr;
+      text-align: left;
+    }
 
     button, input, select, textarea {
       font-family: inherit;
@@ -822,7 +921,7 @@
       border-top: var(--indicator);
     }
 
-    /* Colour Swatch Grid (Part 1 16 Standard HTML Colours) */
+    /* Color Swatch Grid (Part 1 16 Standard HTML Colors) */
     .swatch-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(min(155px, 100%), 1fr));
@@ -1067,7 +1166,7 @@
       max-width: 72ch;
     }
 
-    /* Swatch colour assignments via classes (no inline hex in body) */
+    /* Swatch color assignments via classes (no inline hex in body) */
     .bg-darkgray { background-color: var(--swatch-darkgray); }
     .bg-black { background-color: var(--swatch-black); }
     .bg-blue { background-color: var(--swatch-blue); }
@@ -1239,6 +1338,11 @@
   </style>
 </head>
 <body>
+  <div class="page-controls" aria-label="Page display controls">
+    <button type="button" class="page-control-btn" id="language-ar-btn" onclick="setPageLanguage('ar')" lang="ar" aria-pressed="false">العربية</button>
+    <button type="button" class="page-control-btn" id="language-en-btn" onclick="setPageLanguage('en')" lang="en" aria-pressed="true">English</button>
+    <button type="button" class="page-control-btn" id="theme-toggle-btn" onclick="toggleTheme()" aria-pressed="false">Dark mode</button>
+  </div>
   <div class="page-grid">
     <!-- Left Navigation Rail -->
     <aside class="side-index" aria-label="Guide chapters">
@@ -1299,7 +1403,7 @@
     <main class="guide-main">
       <!-- Masthead -->
       <header class="masthead">
-        <span class="mono-label">Interactive HTML5 Language Guide · English (United Kingdom)</span>
+        
         <h1 class="masthead-title">HTML Language Guide &amp; <strong>Visual Reference</strong></h1>
         <p class="masthead-lede">
           A structured, hands-on reference covering HTML document anatomy, text semantics, character entities, hyperlinks, multimedia, lists, and tabular grids. Every syntax example sits alongside its rendered browser output, with live editing and an integrated sandbox playground.
@@ -1334,7 +1438,7 @@
           <div class="kpi-tile">
             <span class="mono-label">Interactive Labs</span>
             <p class="kpi-val">4</p>
-            <p class="kpi-desc">Anatomy, Colours, Paths &amp; Playground</p>
+            <p class="kpi-desc">Anatomy, Colors, Paths &amp; Playground</p>
           </div>
           <div class="kpi-tile">
             <span class="mono-label">Target Standard</span>
@@ -1368,7 +1472,7 @@
           <article class="layer-panel">
             <span class="mono-label">Software vs Host</span>
             <h3>Server, Browser &amp; Search Engine</h3>
-            <p>A <strong>web server</strong> hosts files locally and transmits them on request. A <strong>browser</strong> displays interpreted HTML pages, whereas a <strong>search engine</strong> is a specialised website that helps users locate pages across other websites.</p>
+            <p>A <strong>web server</strong> hosts files locally and transmits them on request. A <strong>browser</strong> displays interpreted HTML pages, whereas a <strong>search engine</strong> is a specialized website that helps users locate pages across other websites.</p>
           </article>
           <article class="layer-panel">
             <span class="mono-label">Authoring &amp; Upload</span>
@@ -1408,7 +1512,7 @@
                 <span class="mono-label">Declaration</span>
               </button>
               <button type="button" class="anatomy-node" onclick="selectAnatomyNode('html', this)">
-                <span>&lt;html lang="en-GB"&gt; … &lt;/html&gt;</span>
+                <span>&lt;html lang="en-US"&gt; … &lt;/html&gt;</span>
                 <span class="mono-label">Root</span>
               </button>
               <button type="button" class="anatomy-node anatomy-indent-1" onclick="selectAnatomyNode('head', this)">
@@ -1453,33 +1557,33 @@
         <div class="callout is-warning">
           <p class="callout-title">Structural Nesting Rule for Headings</p>
           <p class="callout-body">
-            Multiple headings at the same level (for instance several <code class="tag">&lt;h2&gt;</code> subheadings) are completely valid, but never place a heading tag inside a paragraph (<code class="tag">&lt;p&gt;&lt;h2&gt;…&lt;/h2&gt;&lt;/p&gt;</code>) or a paragraph inside a heading. Legacy attributes such as <code class="tag">align="center"</code> and the <code class="tag">&lt;center&gt;</code> tag appear in older pages, while modern HTML5 favours CSS <code class="tag">text-align</code>.
+            Multiple headings at the same level (for instance several <code class="tag">&lt;h2&gt;</code> subheadings) are completely valid, but never place a heading tag inside a paragraph (<code class="tag">&lt;p&gt;&lt;h2&gt;…&lt;/h2&gt;&lt;/p&gt;</code>) or a paragraph inside a heading. Legacy attributes such as <code class="tag">align="center"</code> and the <code class="tag">&lt;center&gt;</code> tag appear in older pages, while modern HTML5 favors CSS <code class="tag">text-align</code>.
           </p>
         </div>
 
         <div id="examples-ch-02" class="chapter" style="padding-top: 0;"></div>
 
-        <!-- Interactive 16 Standard HTML Colours & Contrast Lab (from Part 1) -->
+        <!-- Interactive 16 Standard HTML Colors & Contrast Lab (from Part 1) -->
         <div class="lab-box">
           <div>
-            <span class="mono-label">Interactive Lab 02 · Standard HTML Colours &amp; RGB Hexadecimal</span>
-            <h3 style="margin: var(--space-xs) 0 var(--space-xs); font-size: 1.0625rem;">16 Standard HTML Colour Values &amp; Legibility Tester</h3>
+            <span class="mono-label">Interactive Lab 02 · Standard HTML Colors &amp; RGB Hexadecimal</span>
+            <h3 style="margin: var(--space-xs) 0 var(--space-xs); font-size: 1.0625rem;">16 Standard HTML Color Values &amp; Legibility Tester</h3>
             <p style="margin: 0; color: var(--on-surface-variant); font-size: 0.9375rem;">
-              Combining red, green, and blue channels from 0 to 255 produces over 16 million colours (256 × 256 × 256). Select a background and text colour below—remember the source rule: poor pairings such as red text on a blue background are difficult to read.
+              Combining red, green, and blue channels from 0 to 255 produces over 16 million colors (256 × 256 × 256). Select a background and text color below—remember the source rule: poor pairings such as red text on a blue background are difficult to read.
             </p>
           </div>
 
           <div style="display: flex; flex-wrap: wrap; gap: var(--space-md); align-items: end;">
             <div class="field-group">
-              <label class="field-label" for="colour-target-mode">Applying selection to</label>
-              <select id="colour-target-mode" class="carbon-select">
-                <option value="bg">Background colour</option>
-                <option value="fg">Text colour</option>
+              <label class="field-label" for="color-target-mode">Applying selection to</label>
+              <select id="color-target-mode" class="carbon-select">
+                <option value="bg">Background color</option>
+                <option value="fg">Text color</option>
               </select>
             </div>
             <div class="field-group">
               <span class="field-label">Current Pairing</span>
-              <code class="tag" id="colour-pairing-code">style="background-color: #FFFFFF; color: #000000;"</code>
+              <code class="tag" id="color-pairing-code">style="background-color: #FFFFFF; color: #000000;"</code>
             </div>
           </div>
 
@@ -1505,7 +1609,7 @@
           <div class="contrast-preview-box bg-white fg-black" id="contrast-preview-box">
             <span class="contrast-badge" id="contrast-ratio-badge">Contrast Ratio: 21.00 : 1 · WCAG AAA Pass</span>
             <p style="margin: 0; font-size: 1.125rem; font-weight: 600;">Sample Heading &amp; Body Legibility Check</p>
-            <p style="margin: 0;">Select a background and foreground colour above to test readability. High contrast ensures every visitor can read your page comfortably.</p>
+            <p style="margin: 0;">Select a background and foreground color above to test readability. High contrast ensures every visitor can read your page comfortably.</p>
           </div>
         </div>
       </section>
@@ -1628,7 +1732,7 @@
           <span class="mono-label">Chapter 05 · Tabular Grids &amp; Merged Cells</span>
           <h2 class="section-title">HTML <strong>Tables</strong></h2>
           <p class="section-intro">
-            Tables organise structured information into horizontal rows (<code class="tag">&lt;tr&gt;</code>) and vertical cells (<code class="tag">&lt;td&gt;</code> for data, left-aligned by default; <code class="tag">&lt;th&gt;</code> for headers, bold and centred by default), crowned by an optional <code class="tag">&lt;caption&gt;</code> title.
+            Tables organize structured information into horizontal rows (<code class="tag">&lt;tr&gt;</code>) and vertical cells (<code class="tag">&lt;td&gt;</code> for data, left-aligned by default; <code class="tag">&lt;th&gt;</code> for headers, bold and centered by default), crowned by an optional <code class="tag">&lt;caption&gt;</code> title.
           </p>
         </div>
 
@@ -1715,7 +1819,8 @@
       <footer class="guide-footer">
         <span class="mono-label">Source Grounding</span>
         <p style="margin: var(--space-xs) 0 0;">
-          Compiled and adapted into English (United Kingdom) from the <em>Introduction to Web Development</em> lecture materials (Part 1: HTML Fundamentals, Part 2: Images, Rules &amp; Embedded Frames, and Part 3: Creating Tables in HTML, prepared by Dr Youssef Roumieh, Business Computer Department, Faculty of Technology, Lebanese University).
+          Compiled and adapted into English (United States) from the <em>Introduction to Web Development</em> lecture materials (Part 1: HTML Fundamentals, Part 2: Images, Rules &amp; Embedded Frames, and Part 3: Creating Tables in HTML, prepared by: <u> Dr Youssef Roumieh , Business Computer Department, Faculty of Technology, Lebanese University).
+          <p>This site done By :<mark>Mahmoud AL-Hassan</mark></p>
         </p>
       </footer>
     </main>
@@ -1736,7 +1841,7 @@
 &lt;/ul&gt;</pre>
 
   <pre hidden id="tpl-pg-media">&lt;!DOCTYPE html&gt;
-&lt;html lang="en-GB"&gt;
+&lt;html lang="en-US"&gt;
 &lt;head&gt;
   &lt;meta charset="UTF-8"&gt;
   &lt;title&gt;Links &amp;amp; Images Demo&lt;/title&gt;
@@ -1805,10 +1910,10 @@
         chapter: 'ch-01',
         title: 'Complete HTML5 Document Skeleton',
         tags: ['<!DOCTYPE html>', '<html lang>', '<head>', '<body>'],
-        note: 'The doctype enables standards mode; <html lang="en-GB"> aids search indexing, screen readers, and spell checking. The browser displays <body> content and uses <title> for the tab label.',
+        note: 'The doctype enables standards mode; <html lang="en-US"> aids search indexing, screen readers, and spell checking. The browser displays <body> content and uses <title> for the tab label.',
         showBrowserTitle: true,
         code: `<!DOCTYPE html>
-<html lang="en-GB">
+<html lang="en-US">
   <head>
     <meta charset="UTF-8">
     <title>My First Web Page</title>
@@ -1824,17 +1929,17 @@
         chapter: 'ch-01',
         title: 'Metadata, UTF-8 Encoding & Valid Nesting',
         tags: ['<meta charset>', '<title>', 'Nesting'],
-        note: 'Declaring UTF-8 inside <head> ensures British currency symbols (£), accented characters (é), and typographic dashes (—) render without corruption. Tags must close in reverse order of opening.',
+        note: 'Declaring UTF-8 inside <head> ensures U.S. currency symbols ($), accented characters (é), and typographic dashes (—) render without corruption. Tags must close in reverse order of opening.',
         showBrowserTitle: true,
         code: `<!DOCTYPE html>
-<html lang="en-GB">
+<html lang="en-US">
   <head>
     <meta charset="UTF-8">
     <meta name="description" content="Introductory HTML5 course notes">
-    <title>Course Overview — £0 Open Access</title>
+    <title>Course Overview — $0 Open Access</title>
   </head>
   <body>
-    <p><strong>Café Guide:</strong> Admission is <em>£12.50</em> — encoded safely with UTF-8.</p>
+    <p><strong>Café Guide:</strong> Admission is <em>$12.50</em> — encoded safely with UTF-8.</p>
   </body>
 </html>`
       },
@@ -1855,7 +1960,7 @@
 
 <hr width="80%" size="3" align="left" noshade>
 
-<p align="center">A centred paragraph using the legacy align attribute.</p>
+<p align="center">A centered paragraph using the legacy align attribute.</p>
 <center><small>Multiple elements wrapped in &lt;center&gt;</small></center>`
       },
       {
@@ -1863,7 +1968,7 @@
         chapter: 'ch-02',
         title: 'Bold, Italic, Underline, Strikethrough, Superscript & Subscript',
         tags: ['<b> / <strong>', '<i> / <em>', '<u>', '<s>', '<sup>', '<sub>'],
-        note: '<strong> and <em> carry semantic importance/emphasis for assistive tools, while <b> and <i> apply visual styling. <sup> and <sub> position exponents and chemical formulae.',
+        note: '<strong> and <em> carry semantic importance/emphasis for assistive tools, while <b> and <i> apply visual styling. <sup> and <sub> position exponents and chemical formulas.',
         code: `<p>
   <strong>Important notice:</strong> Bold styling can use &lt;b&gt; (<b>visual bold</b>)
   or &lt;strong&gt; (<strong>semantic importance</strong>).
@@ -1872,10 +1977,10 @@
   Italic text uses &lt;i&gt; (<i>technical term</i>) or &lt;em&gt; (<em>spoken emphasis</em>).
 </p>
 <p>
-  Additional styles: <u>underlined phrase</u> and <s>discontinued price £40</s> now £25.
+  Additional styles: <u>underlined phrase</u> and <s>discontinued price $40</s> now $25.
 </p>
 <p>
-  Science &amp; Maths: Water is H<sub>2</sub>O, Carbon Dioxide is CO<sub>2</sub>,
+  Science &amp; Math: Water is H<sub>2</sub>O, Carbon Dioxide is CO<sub>2</sub>,
   and 10<sup>2</sup> = 100 on the 1<sup>st</sup> attempt.
 </p>`
       },
@@ -1891,10 +1996,10 @@
   Third line using optional self-closing slash &lt;br /&gt;.
 </p>
 <p>
-  Non-breaking spaces keep numbers and units together: 100&nbsp;km/h or £25&nbsp;GBP.
+  Non-breaking spaces keep numbers and units together: 100&nbsp;km/h or $25&nbsp;USD.
 </p>
 <p>
-  Reserved entities: &lt;html&gt; &amp; &quot;attributes&quot; · &copy; 2026 · &pound;15 · &euro;18
+  Reserved entities: &lt;html&gt; &amp; &quot;attributes&quot; · &copy; 2026 · &dollar;15 · &euro;18
 </p>`
       },
 
@@ -2017,7 +2122,7 @@
         title: 'Structured Table: <caption>, <th>, <td>, Border, Padding & Spacing',
         tags: ['<table>', '<caption>', '<th>', '<td>', 'cellpadding', 'cellspacing'],
         hasTableLab: true,
-        note: 'cellpadding controls inner space between cell content and borders; cellspacing controls the gap between neighbouring cells. Header cells (<th>) are bold and centred automatically.',
+        note: 'cellpadding controls inner space between cell content and borders; cellspacing controls the gap between neighboring cells. Header cells (<th>) are bold and centered automatically.',
         code: `<table border="1" cellpadding="8" cellspacing="4">
   <caption><strong>Course Assessment Breakdown</strong></caption>
   <tr>
@@ -2069,7 +2174,7 @@
     // Playground Presets
     const PLAYGROUND_PRESETS = {
       skeleton: `<!DOCTYPE html>
-<html lang="en-GB">
+<html lang="en-US">
 <head>
   <meta charset="UTF-8">
   <title>HTML5 Starter Page</title>
@@ -2082,7 +2187,7 @@
 </body>
 </html>`,
       text: `<!DOCTYPE html>
-<html lang="en-GB">
+<html lang="en-US">
 <head>
   <meta charset="UTF-8">
   <title>Text Formatting &amp; Entities</title>
@@ -2095,12 +2200,12 @@
     Notation: E = mc<sup>2</sup> and CO<sub>2</sub> emissions.<br>
     Revision: <s>Draft 1</s> <u>Approved Draft 2</u>.
   </p>
-  <p>Entities: 100&nbsp;km/h · &lt;tag&gt; · &pound;25 · &copy; 2026</p>
+  <p>Entities: 100&nbsp;km/h · &lt;tag&gt; · &dollar;25 · &copy; 2026</p>
 </body>
 </html>`,
       media: (document.getElementById('tpl-pg-media') ? document.getElementById('tpl-pg-media').textContent.replace('__SAMPLE_SVG_LANDSCAPE__', SAMPLE_SVG_LANDSCAPE) : ''),
       lists: `<!DOCTYPE html>
-<html lang="en-GB">
+<html lang="en-US">
 <head>
   <meta charset="UTF-8">
   <title>HTML Lists &amp; Definitions</title>
@@ -2111,7 +2216,7 @@
     <li>Document Structure
       <ul type="square">
         <li>&lt;!DOCTYPE html&gt;</li>
-        <li>&lt;html lang="en-GB"&gt;</li>
+        <li>&lt;html lang="en-US"&gt;</li>
       </ul>
     </li>
     <li>Text &amp; Formatting</li>
@@ -2126,7 +2231,7 @@
 </body>
 </html>`,
       tables: `<!DOCTYPE html>
-<html lang="en-GB">
+<html lang="en-US">
 <head>
   <meta charset="UTF-8">
   <title>HTML Merged Table</title>
@@ -2225,7 +2330,7 @@
       }
 
       return `<!DOCTYPE html>
-<html lang="en-GB">
+<html lang="en-US">
 <head>
   <meta charset="UTF-8">
   <style>
@@ -2253,6 +2358,7 @@ ${processed}
         try {
           const doc = iframeEl.contentDocument;
           if (!doc) return;
+          doc.documentElement.dir = currentLanguage === 'ar' ? 'rtl' : 'ltr';
           if (titleDisplayEl) {
             titleDisplayEl.textContent = doc.title || 'HTML Output';
           }
@@ -2517,7 +2623,7 @@ ${processed}
       if (!ex) return;
       let code = ta ? ta.value : ex.code;
       if (!/<html[\s>]/i.test(code)) {
-        code = `<!DOCTYPE html>\n<html lang="en-GB">\n<head>\n  <meta charset="UTF-8">\n  <title>${ex.title}</title>\n</head>\n<body>\n${code}\n</body>\n</html>`;
+        code = `<!DOCTYPE html>\n<html lang="en-US">\n<head>\n  <meta charset="UTF-8">\n  <title>${ex.title}</title>\n</head>\n<body>\n${code}\n</body>\n</html>`;
       }
       const pgEditor = document.getElementById('playground-editor');
       if (pgEditor) {
@@ -2553,13 +2659,13 @@ ${processed}
 
       const t = typeSel.value || '1';
       const s = Math.max(1, parseInt(startInp.value, 10) || 1);
-      const updated = `<h3>Web Deployment Steps</h3>
+      const updated = translateSampleMarkup(`<h3>Web Deployment Steps</h3>
 <ol type="${t}" start="${s}">
   <li>Write valid HTML5 markup in a code editor</li>
   <li>Verify document structure with a validator</li>
   <li>Connect to the hosting server via FTP</li>
   <li>Upload files to the root directory</li>
-</ol>`;
+</ol>`, currentLanguage);
       ta.value = updated;
       pre.innerHTML = '<code>' + highlightHtmlCode(updated) + '</code>';
       frame.srcdoc = buildPreviewDoc(updated, {});
@@ -2584,7 +2690,7 @@ ${processed}
       if (pVal) pVal.textContent = p;
       if (sVal) sVal.textContent = s;
 
-      const updated = `<table border="${b}" cellpadding="${p}" cellspacing="${s}">
+      const updated = translateSampleMarkup(`<table border="${b}" cellpadding="${p}" cellspacing="${s}">
   <caption><strong>Course Assessment Breakdown</strong></caption>
   <tr>
     <th>Component</th>
@@ -2601,7 +2707,7 @@ ${processed}
     <td>15</td>
     <td>Practical Lab Exam</td>
   </tr>
-</table>`;
+</table>`, currentLanguage);
       ta.value = updated;
       pre.innerHTML = '<code>' + highlightHtmlCode(updated) + '</code>';
       frame.srcdoc = buildPreviewDoc(updated, {});
@@ -2617,7 +2723,7 @@ ${processed}
       },
       html: {
         role: 'Root Container Element',
-        heading: '<html lang="en-GB"> … </html>',
+        heading: '<html lang="en-US"> … </html>',
         desc: 'Wraps the entire document and contains exactly two child sections: <head> and <body>. Adding the lang attribute specifies the primary human language of the page.',
         tip: 'Accessibility & indexing: Guides search engines, screen-reader pronunciation, and browser form spell checkers.'
       },
@@ -2657,7 +2763,7 @@ ${processed}
       if (tipEl) tipEl.textContent = data.tip;
     }
 
-    // Lab 02: 16 Standard HTML Colours & Contrast Calculator
+    // Lab 02: 16 Standard HTML Colors & Contrast Calculator
     function hexToLuminance(hex) {
       const clean = hex.replace('#', '');
       const r = parseInt(clean.substring(0, 2), 16) / 255;
@@ -2670,7 +2776,7 @@ ${processed}
     }
 
     function applyStandardColour(slug, hex, name) {
-      const modeSel = document.getElementById('colour-target-mode');
+      const modeSel = document.getElementById('color-target-mode');
       const mode = modeSel ? modeSel.value : 'bg';
       if (mode === 'bg') {
         appState.colourBg = { slug: slug, hex: hex, name: name };
@@ -2683,7 +2789,7 @@ ${processed}
     function updateColourLabPreview() {
       const box = document.getElementById('contrast-preview-box');
       const badge = document.getElementById('contrast-ratio-badge');
-      const codeEl = document.getElementById('colour-pairing-code');
+      const codeEl = document.getElementById('color-pairing-code');
       if (!box || !badge || !codeEl) return;
 
       // Reset bg-/fg- swatch classes cleanly using CSS token classes
@@ -2819,7 +2925,7 @@ ${processed}
       if (/<html[^>]*\slang=/i.test(code)) {
         checks.push({ ok: true, msg: 'lang attr OK' });
       } else {
-        checks.push({ ok: false, msg: 'Tip: add lang="en-GB" to <html>' });
+        checks.push({ ok: false, msg: 'Tip: add lang="en-US" to <html>' });
       }
 
       if (/<meta[^>]*charset=/i.test(code)) {
@@ -2888,8 +2994,8 @@ ${processed}
       if (!code || !editor) return;
 
       appState.playgroundPreset = presetKey;
-      appState.playgroundCode = code;
-      editor.value = code;
+      appState.playgroundCode = translateSampleMarkup(code, currentLanguage);
+      editor.value = appState.playgroundCode;
 
       document.querySelectorAll('.preset-tab').forEach(function (b) { b.classList.remove('is-active'); });
       if (btnEl) btnEl.classList.add('is-active');
@@ -2994,7 +3100,697 @@ ${processed}
       }
     }
 
+    let currentLanguage = 'en';
+    const textNodeOriginals = new WeakMap();
+    const attributeOriginals = new WeakMap();
+
+    const ARABIC_TRANSLATIONS = {
+      'HTML Language Guide & ': 'دليل لغة HTML و',
+      'Visual Reference': 'مرجع مرئي',
+      'HTML5 Reference': 'مرجع HTML5',
+      'Language Guide & Lab': 'دليل اللغة والمختبر',
+      'Guide chapters': 'فصول الدليل',
+      'Web Foundations': 'أساسيات الويب',
+      'Document Structure': 'بنية المستند',
+      'Text & Formatting': 'النص والتنسيق',
+      'Links & Multimedia': 'الروابط والوسائط المتعددة',
+      'Lists & Hierarchy': 'القوائم والتسلسل الهرمي',
+      'HTML Tables': 'جداول HTML',
+      'Live Playground': 'مختبر تفاعلي مباشر',
+      'Study Progress': 'تقدم الدراسة',
+      'Examples marked reviewed': 'أمثلة تم وضع علامة مراجعة عليها',
+      'Comparison View': 'طريقة المقارنة',
+      'Show All Code & Results': 'إظهار كل الأكواد والنتائج',
+      'Collapse Code (Test Yourself)': 'إخفاء الكود (اختبر نفسك)',
+      'Collapse Results (Code Only)': 'إخفاء النتائج (الكود فقط)',
+      'Open Interactive Playground': 'افتح المختبر التفاعلي',
+      'Begin with Document Structure': 'ابدأ ببنية المستند',
+      '00 Foundations': '00 الأساسيات',
+      '01 Structure': '01 البنية',
+      '02 Text': '02 النص',
+      '03 Links & Media': '03 الروابط والوسائط',
+      '04 Lists': '04 القوائم',
+      '05 Tables': '05 الجداول',
+      '06 Playground': '06 المختبر',
+      'Core Categories': 'الفئات الأساسية',
+      'Structure, Text, Links, Lists, Tables': 'البنية، النص، الروابط، القوائم، الجداول',
+      'Live Comparisons': 'مقارنات مباشرة',
+      'Side-by-side HTML & rendered output': 'كود HTML والنتيجة المعروضة جنبًا إلى جنب',
+      'Interactive Labs': 'مختبرات تفاعلية',
+      'Anatomy, Colors, Paths & Playground': 'البنية، الألوان، المسارات والمختبر',
+      'Target Standard': 'المعيار المستهدف',
+      'Paired with modern CSS3 notes': 'مع ملاحظات CSS3 الحديثة',
+      'Chapter 00 · Architecture & Syntax Rules': 'الفصل 00 · البنية وقواعد الصياغة',
+      'How web pages, browsers, and ': 'كيف تعمل صفحات الويب والمتصفحات و',
+      'HTML tags work': 'وسوم HTML',
+      'HyperText Markup Language (HTML) is a markup language composed of predefined tags enclosed in angle brackets. Browsers read HTML documents and interpret those tags to present structured content—without displaying the raw tags themselves.': 'لغة ترميز النص التشعبي (HTML) هي لغة ترميز تتكون من وسوم محددة مسبقًا ومحاطة بأقواس زاوية. تقرأ المتصفحات مستندات HTML وتفسر الوسوم لعرض محتوى منظم دون إظهار الوسوم نفسها.',
+      'Document vs Site': 'المستند والموقع',
+      'Web Page & Website': 'صفحة ويب وموقع إلكتروني',
+      'Static vs Dynamic Websites': 'المواقع الثابتة والديناميكية',
+      'Delivery Model': 'طريقة تقديم المحتوى',
+      'Software vs Host': 'البرنامج والخادم',
+      'Server, Browser & Search Engine': 'الخادم والمتصفح ومحرك البحث',
+      'Authoring & Upload': 'التحرير والرفع',
+      'Editors, CMS & FTP': 'المحررات وأنظمة إدارة المحتوى وFTP',
+      'Core Tagging & Attribute Rules': 'القواعد الأساسية للوسوم والسمات',
+      'Chapter 01 · Valid Boilerplate': 'الفصل 01 · الهيكل الأساسي الصحيح',
+      'Document ': 'المستند ',
+      'Structure': 'البنية',
+      'Every valid HTML5 document begins with a document type declaration followed by the root ': 'يبدأ كل مستند HTML5 صحيح بإعلان نوع المستند، ثم يتبعه العنصر الجذر ',
+      ' element, which contains exactly two direct children: ': '، الذي يحتوي على عنصرين فرعيين مباشرين فقط: ',
+      ' for metadata and ': ' للبيانات الوصفية و',
+      ' for visible page content.': ' لمحتوى الصفحة الظاهر.',
+      'Interactive Lab 01 · Document Anatomy': 'المختبر التفاعلي 01 · بنية المستند',
+      'Select a structural element to inspect its purpose': 'اختر عنصرًا بنيويًا لمعرفة وظيفته',
+      'Declaration': 'إعلان',
+      'Root': 'الجذر',
+      'Metadata': 'بيانات وصفية',
+      'Encoding & SEO': 'الترميز وتهيئة البحث',
+      'Viewport': 'منطقة العرض',
+      'Document Type Declaration': 'إعلان نوع المستند',
+      'Placed on the very first line before any HTML tag, the doctype instructs the web browser which HTML version the document uses. Declaring ': 'يوضع إعلان نوع المستند في السطر الأول قبل أي وسم HTML، ويخبر المتصفح بإصدار HTML المستخدم. إن كتابة ',
+      ' activates HTML5 standards mode and is required to pass the W3C Validator.': ' يفعّل وضع المعايير في HTML5، وهو مطلوب لاجتياز مدقق W3C.',
+      'Validation impact: Omitting the doctype triggers browser quirks mode and fails W3C validation.': 'أثر التحقق: يؤدي حذف إعلان نوع المستند إلى تفعيل وضع التوافق القديم في المتصفح وفشل التحقق من W3C.',
+      'Chapter 02 · Typography, Semantics & Entities': 'الفصل 02 · الطباعة والدلالات والكيانات',
+      'Text Formatting & ': 'تنسيق النص و',
+      'Headings': 'العناوين',
+      'Structural Nesting Rule for Headings': 'قاعدة التداخل البنيوي للعناوين',
+      'Interactive Lab 02 · Standard HTML Colors & RGB Hexadecimal': 'المختبر التفاعلي 02 · ألوان HTML القياسية والترميز السداسي RGB',
+      '16 Standard HTML Color Values & Legibility Tester': '16 لونًا قياسيًا في HTML واختبار وضوح القراءة',
+      'Applying selection to': 'تطبيق الاختيار على',
+      'Background color': 'لون الخلفية',
+      'Text color': 'لون النص',
+      'Current Pairing': 'تركيبة الألوان الحالية',
+      'Dark gray': 'رمادي داكن',
+      'Black': 'أسود',
+      'Blue': 'أزرق',
+      'Brown': 'بني',
+      'Cyan': 'سماوي',
+      'Green': 'أخضر',
+      'Lawngreen': 'أخضر عشبي',
+      'Light salmon': 'سلموني فاتح',
+      'Magenta': 'أرجواني',
+      'Medium Blue': 'أزرق متوسط',
+      'Olive drab': 'أخضر زيتوني',
+      'Orange': 'برتقالي',
+      'Red': 'أحمر',
+      'Violet': 'بنفسجي',
+      'White': 'أبيض',
+      'Yellow': 'أصفر',
+      'Contrast Ratio: ': 'نسبة التباين: ',
+      'WCAG AAA Pass': 'اجتياز WCAG AAA',
+      'WCAG AA Pass': 'اجتياز WCAG AA',
+      'Large Text Only (AA)': 'للنص الكبير فقط (AA)',
+      'Low Contrast — Hard to read': 'تباين منخفض — صعب القراءة',
+      'Sample Heading & Body Legibility Check': 'مثال لاختبار وضوح العنوان والنص',
+      'Select a background and foreground color above to test readability. High contrast ensures every visitor can read your page comfortably.': 'اختر لون الخلفية والنص أعلاه لاختبار سهولة القراءة. يضمن التباين العالي إمكانية قراءة الصفحة بوضوح.',
+      'Chapter 03 · Navigation, Images & Embedded Frames': 'الفصل 03 · التنقل والصور والإطارات المضمنة',
+      'Links & ': 'الروابط و',
+      'Multimedia': 'الوسائط المتعددة',
+      'Interactive Lab 03 · Site Hierarchy & Relative Paths': 'المختبر التفاعلي 03 · بنية الموقع والمسارات النسبية',
+      'Relative Link Path Generator': 'منشئ مسارات الروابط النسبية',
+      'Current Page (Source)': 'الصفحة الحالية (المصدر)',
+      'Destination Page (Target)': 'الصفحة المقصودة (الهدف)',
+      'Go to Page 2': 'انتقل إلى الصفحة 2',
+      'Descends directly from the root directory into the ': 'ينتقل مباشرة من المجلد الجذر إلى المجلد الفرعي ',
+      ' subfolder.': '.',
+      'Image Formats & Page Speed (Part 2)': 'تنسيقات الصور وسرعة الصفحة (الجزء 2)',
+      'Chapter 04 · Ordered, Unordered, Definition & Nested': 'الفصل 04 · القوائم المرتبة وغير المرتبة والتعريفية والمتداخلة',
+      'Lists': 'القوائم',
+      'Attribute / Tag': 'السمة / الوسم',
+      'Supported Values': 'القيم المدعومة',
+      'Rendered Sequence Example': 'مثال على التسلسل المعروض',
+      'Default decimal numerals': 'أرقام عشرية افتراضية',
+      'Uppercase Latin letters': 'أحرف لاتينية كبيرة',
+      'Lowercase Latin letters': 'أحرف لاتينية صغيرة',
+      'Uppercase Roman numerals': 'أرقام رومانية كبيرة',
+      'Lowercase Roman numerals': 'أرقام رومانية صغيرة',
+      'Filled dot, hollow ring, solid square': 'نقطة ممتلئة، دائرة فارغة، مربع ممتلئ',
+      'Chapter 05 · Tabular Grids & Merged Cells': 'الفصل 05 · الجداول ودمج الخلايا',
+      'Tables': 'الجداول',
+      'Sketch Before Spanning Cells (Part 3 Guideline)': 'ارسم الجدول قبل دمج الخلايا (إرشادات الجزء 3)',
+      'Chapter 06 · Interactive Sandbox': 'الفصل 06 · بيئة تفاعلية',
+      'Interactive HTML ': 'مختبر HTML تفاعلي ',
+      'Code Playground': 'للبرمجة',
+      '1. Document Skeleton': '1. الهيكل الأساسي للمستند',
+      '2. Text & Entities': '2. النص والكيانات',
+      '3. Links & Images': '3. الروابط والصور',
+      '4. Lists & Nesting': '4. القوائم والتداخل',
+      '5. Merged Table': '5. جدول بخلايا مدمجة',
+      'Split View': 'عرض مقسوم',
+      'Stacked View': 'عرض متراص',
+      'Show Element Outlines': 'إظهار حدود العناصر',
+      'Copy HTML': 'نسخ HTML',
+      'Download .html': 'تنزيل .html',
+      'Reset Template': 'إعادة تعيين القالب',
+      'HTML Source Editor': 'محرر مصدر HTML',
+      'Live Sync Active': 'المزامنة المباشرة مفعلة',
+      'Browser Preview': 'معاينة المتصفح',
+      'Untitled Document': 'مستند بلا عنوان',
+      'Checking structure…': 'جارٍ التحقق من البنية…',
+      ' characters · ': ' محرف · ',
+      ' lines': ' سطر',
+      'Source Grounding': 'المصادر',
+      'This site done By :': 'تم إنشاء هذا الموقع بواسطة:',
+      'Complete HTML5 Document Skeleton': 'الهيكل الكامل لمستند HTML5',
+      'Metadata, UTF-8 Encoding & Valid Nesting': 'البيانات الوصفية وترميز UTF-8 والتداخل الصحيح',
+      'Heading Hierarchy (h1–h6), Alignment & Horizontal Rules': 'تسلسل العناوين (h1–h6) والمحاذاة والخطوط الأفقية',
+      'Bold, Italic, Underline, Strikethrough, Superscript & Subscript': 'غامق ومائل وتحته خط ومشطوب وأحرف مرتفعة ومنخفضة',
+      'Paragraphs, Line Breaks (<br>) & Special Character Entities': 'الفقرات وفواصل الأسطر (<br>) وكيانات المحارف الخاصة',
+      'Hyperlinks: Absolute, Relative, Tooltips & Target Attribute': 'الروابط التشعبية: المطلقة والنسبية والتلميحات وسمة الهدف',
+      'Images (<img>) with src, alt, width, height & Border Styling': 'الصور (<img>) مع src وalt والعرض والارتفاع وتنسيق الحدود',
+      'Embedded Content Containers using <iframe>': 'حاويات المحتوى المضمن باستخدام <iframe>',
+      'Ordered Lists (<ol>) with Sequence Types & Start Attribute': 'القوائم المرتبة (<ol>) وأنواع الترقيم وسمة البداية',
+      'Unordered Lists (<ul>) & Definition Lists (<dl>, <dt>, <dd>)': 'القوائم غير المرتبة (<ul>) وقوائم التعريف (<dl>, <dt>, <dd>)',
+      'Multi-Level Nested Lists': 'قوائم متداخلة متعددة المستويات',
+      'Structured Table: <caption>, <th>, <td>, Border, Padding & Spacing': 'جدول منظم: <caption> و<th> و<td> والحدود والحشو والتباعد',
+      'Merging Cells with colspan & rowspan + Alignment & nowrap': 'دمج الخلايا باستخدام colspan وrowspan مع المحاذاة وnowrap',
+      'Mark Reviewed': 'تحديد كمُراجع',
+      'Reviewed ✓': 'تمت المراجعة ✓',
+      'Edit Live': 'تحرير مباشر',
+      'Done Editing': 'إنهاء التحرير',
+      'Copy': 'نسخ',
+      'Copied': 'تم النسخ',
+      'Selected': 'تم التحديد',
+      'Open in Playground': 'فتح في المختبر',
+      'Split': 'مقسم',
+      'Code Only': 'الكود فقط',
+      'Result Only': 'النتيجة فقط',
+      'HTML Snippet': 'مقتطف HTML',
+      'Rendered Output': 'النتيجة المعروضة',
+      'Live Preview': 'معاينة مباشرة',
+      'Live HTML Code (edits update result instantly)': 'كود HTML مباشر (تظهر نتيجة التعديلات فورًا)',
+      'Simulate Images Disabled (inspect ': 'محاكاة تعطيل الصور (افحص النص البديل ',
+      ' text fallback)': ' المعروض)',
+      'Sequence type': 'نوع التسلسل',
+      'Uppercase Roman': 'أرقام رومانية كبيرة',
+      'Lowercase Roman': 'أرقام رومانية صغيرة',
+      'Decimal Numbers': 'أرقام عشرية',
+      'Uppercase Letters': 'أحرف كبيرة',
+      'Lowercase Letters': 'أحرف صغيرة',
+      'Start index': 'رقم البداية',
+      'Updating…': 'جارٍ التحديث…',
+      'Saved': 'تم الحفظ',
+      'Click again to reset': 'انقر مرة أخرى لإعادة التعيين',
+      ' characters': ' محرفًا',
+      ' lines': ' أسطر',
+      'Web Deployment Steps': 'خطوات نشر الموقع',
+      'Write valid HTML5 markup in a code editor': 'اكتب ترميز HTML5 صحيحًا في محرر الأكواد',
+      'Verify document structure with a validator': 'تحقق من بنية المستند باستخدام أداة تحقق',
+      'Connect to the hosting server via FTP': 'اتصل بخادم الاستضافة عبر FTP',
+      'Upload files to the root directory': 'ارفع الملفات إلى المجلد الجذر',
+      'Unordered List (Square Markers)': 'قائمة غير مرتبة (علامات مربعة)',
+      'HTML5 (Structure)': 'HTML5 (البنية)',
+      'CSS3 (Presentation & Layout)': 'CSS3 (العرض والتخطيط)',
+      'FTP Client (File Transfer)': 'عميل FTP (نقل الملفات)',
+      'Definition List (Web Glossary)': 'قائمة تعريفات (مسرد الويب)',
+      'Web Server': 'خادم ويب',
+      'A computer that hosts website files and serves them on request.': 'حاسوب يستضيف ملفات الموقع ويقدمها عند الطلب.',
+      'Web Browser': 'متصفح ويب',
+      'Software that reads HTML tags and displays the interpreted page.': 'برنامج يقرأ وسوم HTML ويعرض الصفحة بعد تفسيرها.',
+      'Course Syllabus Outline': 'مخطط منهج المقرر',
+      'Part One: HTML Syntax': 'الجزء الأول: صياغة HTML',
+      'Tags and attributes': 'الوسوم والسمات',
+      'Headings and paragraphs': 'العناوين والفقرات',
+      'Links and relative paths': 'الروابط والمسارات النسبية',
+      'Same folder: ': 'المجلد نفسه: ',
+      'Parent folder: ': 'المجلد الأصل: ',
+      'Part Two: Images & Embedded Frames': 'الجزء الثاني: الصور والإطارات المضمنة',
+      'Part Three: Structured Tables': 'الجزء الثالث: الجداول المنظمة',
+      'Course Assessment Breakdown': 'تفاصيل تقييم المقرر',
+      'Component': 'المكون',
+      'Hours': 'الساعات',
+      'Assessment': 'التقييم',
+      'Lectures': 'المحاضرات',
+      'Midterm & Final Exam': 'الامتحان النصفي والنهائي',
+      'Lab Sessions': 'جلسات المختبر',
+      'Practical Lab Exam': 'امتحان المختبر العملي',
+      'Weekly Lab Timetable': 'جدول المختبر الأسبوعي',
+      'Day': 'اليوم',
+      'Morning Sessions': 'الجلسات الصباحية',
+      'Monday Morning': 'صباح الاثنين',
+      'HTML5 Structure': 'بنية HTML5',
+      'Lab Exercise 1': 'تمرين المختبر 1',
+      'Wednesday': 'الأربعاء',
+      'Tables & Accessibility Workshop': 'ورشة الجداول وإمكانية الوصول',
+      'Hello, HTML5!': 'مرحبًا، HTML5!',
+      'Edit this code on the left to see instant updates on the right.': 'عدّل هذا الكود على اليسار لمشاهدة التحديثات فورًا على اليمين.',
+      'Try adding ': 'جرّب إضافة ',
+      'bold text': 'نص غامق',
+      'italics': 'نص مائل',
+      'Main Document Title': 'عنوان المستند الرئيسي',
+      'Subheading Level 2': 'عنوان فرعي من المستوى 2',
+      'Crucial rule': 'قاعدة مهمة',
+      'gentle stress': 'تأكيد لطيف',
+      'Notation: ': 'الترميز: ',
+      ' emissions.': ' من الانبعاثات.',
+      'Approved Draft 2': 'المسودة الثانية المعتمدة',
+      'Glossary': 'مسرد المصطلحات',
+      'Static Website': 'موقع ثابت',
+      'Ready-made HTML pages served directly from a web server.': 'صفحات HTML جاهزة يقدمها خادم الويب مباشرة.',
+      'Module Schedule': 'جدول الوحدات',
+      'Module': 'الوحدة',
+      'Allocation': 'التوزيع',
+      'Lab': 'المختبر',
+      'HTML & CSS Fundamentals': 'أساسيات HTML وCSS',
+      'Final Project': 'المشروع النهائي',
+      'Integrated Portfolio Assessment': 'تقييم ملف الأعمال المتكامل',
+      'External (Absolute) Link': 'رابط خارجي (مطلق)',
+      'Open Example.com in a new tab (target="_blank")': 'افتح Example.com في علامة تبويب جديدة (target="_blank")',
+      'Internal (Relative) Links': 'روابط داخلية (نسبية)',
+      'Go to Page 2 (subfolder)': 'انتقل إلى الصفحة 2 (مجلد فرعي)',
+      'Return up one folder to Homepage (target="_self")': 'ارجع مجلدًا واحدًا إلى الصفحة الرئيسية',
+      'Return up two folders to Root': 'ارجع مجلدين إلى المجلد الجذر',
+      'Visit Example.com': 'زيارة Example.com',
+      'Up one folder (../index.html)': 'اصعد مجلدًا واحدًا (../index.html)',
+      'Sample vector landscape': 'صورة منظر طبيعي تجريبية',
+      'A structured, hands-on reference covering HTML document anatomy, text semantics, character entities, hyperlinks, multimedia, lists, and tabular grids. Every syntax example sits alongside its rendered browser output, with live editing and an integrated sandbox playground.': 'مرجع عملي ومنظم يتناول بنية مستند HTML ودلالات النص وكيانات المحارف والروابط التشعبية والوسائط المتعددة والقوائم والجداول. يعرض كل مثال برمجي بجانب نتيجته في المتصفح، مع إمكانية التحرير المباشر ومختبر تفاعلي مدمج.',
+      ' is a single HTML document with a unique address that can include style sheets, scripts, and multimedia. A ': ' هي مستند HTML واحد له عنوان فريد ويمكن أن يتضمن أوراق أنماط وبرامج نصية ووسائط متعددة. أما ',
+      ' is a collection of interconnected pages sharing one domain name, starting from its homepage (': ' فهو مجموعة صفحات مترابطة تشترك في اسم نطاق واحد وتبدأ بصفحتها الرئيسية (',
+      ' stores ready-made HTML pages on a server and serves them directly. A ': ' يخزن صفحات HTML جاهزة على خادم ويقدمها مباشرة. أما ',
+      ' generates pages on demand by combining a programming language (commonly PHP) with a database (commonly MySQL).': ' فينشئ الصفحات عند الطلب من خلال الجمع بين لغة برمجة (غالبًا PHP) وقاعدة بيانات (غالبًا MySQL).',
+      ' hosts files locally and transmits them on request. A ': ' يستضيف الملفات وينقلها عند الطلب. أما ',
+      ' displays interpreted HTML pages, whereas a ': ' فيعرض صفحات HTML بعد تفسيرها، بينما ',
+      ' is a specialized website that helps users locate pages across other websites.': ' فهو موقع متخصص يساعد المستخدمين في العثور على صفحات ضمن مواقع أخرى.',
+      'Write HTML in plain-text or code editors (Notepad, TextEdit, Notepad++, NetBeans, Atom), WYSIWYG tools (Dreamweaver, BlueGriffon), or a CMS (WordPress, Drupal, Joomla, PrestaShop), then transfer files to a server via an ': 'اكتب HTML باستخدام محررات النصوص أو الأكواد (Notepad وTextEdit وNotepad++ وNetBeans وAtom)، أو أدوات WYSIWYG (Dreamweaver وBlueGriffon)، أو نظام إدارة محتوى (WordPress وDrupal وJoomla وPrestaShop)، ثم انقل الملفات إلى الخادم عبر ',
+      ' such as FileZilla.': ' مثل FileZilla.',
+      'Tag names are fixed by the HTML specification—you cannot invent custom ones. Most elements use an opening and closing pair (': 'تحدد مواصفات HTML أسماء الوسوم، ولا يمكنك ابتكار وسوم مخصصة. تستخدم معظم العناصر وسم فتح وآخر للإغلاق (',
+      ') and may be nested cleanly inside one another. Special ': ') ويمكن تداخلها داخل بعضها بشكل صحيح. أما الوسوم الخاصة ',
+      ' tags (': ' (',
+      ') carry no inner text and require no closing tag (a trailing slash such as ': ') فلا تحتوي على نص داخلي ولا تحتاج إلى وسم إغلاق (والشرطة المائلة في النهاية مثل ',
+      ') is optional by convention). Attributes always sit inside the opening tag, separated by spaces, with values enclosed in double quotes (': ') اختيارية وفق العرف). توضع السمات دائمًا داخل وسم الفتح، ويفصل بينها بمسافات، وتكتب قيمها بين علامتي اقتباس مزدوجتين (',
+      'Every valid HTML5 document begins with a document type declaration followed by the root ': 'يبدأ كل مستند HTML5 صحيح بإعلان نوع المستند، ثم يتبعه العنصر الجذر ',
+      'Headings (': 'تنشئ العناوين (',
+      ') establish automatic visual hierarchy and trigger line breaks as block-level elements. Inline tags add semantic emphasis, stylistic formatting, mathematical notation, and reserved character entities.': ') تسلسلًا بصريًا تلقائيًا وتبدأ أسطرًا جديدة بصفتها عناصر كتلية. وتضيف الوسوم المضمنة تأكيدًا دلاليًا وتنسيقًا بصريًا ورموزًا رياضية وكيانات محارف محجوزة.',
+      'Multiple headings at the same level (for instance several ': 'يمكن استخدام عدة عناوين في المستوى نفسه (مثل عدة عناوين فرعية ',
+      ' subheadings) are completely valid, but never place a heading tag inside a paragraph (': ' من المستوى نفسه)، لكن لا تضع وسم عنوان داخل فقرة (',
+      ') or a paragraph inside a heading. Legacy attributes such as ': ') أو فقرة داخل عنوان. تظهر سمات قديمة مثل ',
+      ' and the ': ' والوسم ',
+      ' tag appear in older pages, while modern HTML5 favors CSS ': ' في الصفحات القديمة، بينما تفضل HTML5 الحديثة استخدام CSS ',
+      'Combining red, green, and blue channels from 0 to 255 produces over 16 million colors (256 × 256 × 256). Select a background and text color below—remember the source rule: poor pairings such as red text on a blue background are difficult to read.': 'يؤدي دمج قنوات الأحمر والأخضر والأزرق بقيم من 0 إلى 255 إلى إنتاج أكثر من 16 مليون لون (256 × 256 × 256). اختر لون الخلفية والنص أدناه، وتذكر أن التركيبات الضعيفة مثل النص الأحمر على خلفية زرقاء تصعّب القراءة.',
+      'Hyperlinks (': 'تربط الروابط التشعبية (',
+      ') connect documents across folders or across the web, while self-closing ': ') المستندات بين المجلدات أو عبر الويب، بينما تجلب وسوم ',
+      ' tags and ': ' ذاتية الإغلاق و',
+      ' containers bring visual graphics, video, audio, and maps into the page.': ' محتوى الصور والفيديو والصوت والخرائط إلى الصفحة.',
+      'Choose your current page and target page within a site’s root folder to see whether you descend into subfolders or navigate upwards with ': 'اختر صفحتك الحالية والصفحة المقصودة داخل المجلد الجذر للموقع لمعرفة ما إذا كنت ستنتقل إلى مجلد فرعي أو إلى مجلد أعلى باستخدام ',
+      'Large images noticeably increase page loading time, causing visitors to leave if a page stalls. Use ': 'تزيد الصور الكبيرة وقت تحميل الصفحة بوضوح، وقد تدفع الزوار إلى المغادرة عند بطء التحميل. استخدم ',
+      ' for photographs to keep file sizes small, and ': ' للصور الفوتوغرافية لتقليل حجم الملفات، واستخدم ',
+      ' for simple animated graphics. Always include a descriptive ': ' للرسوم المتحركة البسيطة. أضف دائمًا سمة ',
+      ' attribute for screen readers and browsers with images turned off.': ' الوصفية لقارئات الشاشة والمتصفحات التي لا تعرض الصور.',
+      'HTML supports three distinct list structures: ordered sequences (': 'يدعم HTML ثلاثة أنواع مختلفة من القوائم: تسلسلات مرتبة (',
+      ') with selectable numbering schemes, unordered bullet lists (': ') مع أنماط ترقيم قابلة للاختيار، وقوائم نقطية غير مرتبة (',
+      '), and definition lists (': ')، وقوائم تعريف (',
+      ') pairing terms with explanations. Lists can be nested cleanly inside any ': ') تربط المصطلحات بشروحاتها. ويمكن تداخل القوائم بشكل صحيح داخل أي عنصر ',
+      'Tables organize structured information into horizontal rows (': 'تنظم الجداول المعلومات في صفوف أفقية (',
+      ') and vertical cells (': ') وخلايا عمودية (',
+      ' for data, left-aligned by default; ': ' للبيانات وتكون محاذاة إلى اليسار افتراضيًا، و',
+      ' for headers, bold and centered by default), crowned by an optional ': ' للعناوين وتكون عريضة وفي الوسط افتراضيًا)، مع عنوان اختياري ',
+      ' title.': '.',
+      'Every row should normally contain the same total number of cells. When merging columns with ': 'ينبغي أن يحتوي كل صف عادةً على العدد نفسه من الخلايا. عند دمج الأعمدة باستخدام ',
+      ' or rows with ': ' أو الصفوف باستخدام ',
+      ', sketch your grid on paper first so you remember which subsequent cells are absorbed by the span and omit their redundant ': '، ارسم الجدول على الورق أولًا لتتذكر الخلايا التي يشملها الدمج وتحذف وسوم ',
+      ' tags.': ' الزائدة.',
+      'Write or paste any HTML below—or load one of the preset templates—to preview the rendered browser output immediately. Changes are saved automatically for your next visit.': 'اكتب أو الصق أي كود HTML أدناه، أو حمّل أحد القوالب الجاهزة، لمعاينة النتيجة فورًا في المتصفح. تُحفظ التغييرات تلقائيًا لزيارتك التالية.',
+      'Compiled and adapted into English (United States) from the ': 'تم جمع هذا المحتوى وتكييفه إلى الإنجليزية (الولايات المتحدة) اعتمادًا على مواد محاضرات ',
+      ' lecture materials (Part 1: HTML Fundamentals, Part 2: Images, Rules & Embedded Frames, and Part 3: Creating Tables in HTML, prepared by: ': ' (الجزء 1: أساسيات HTML، والجزء 2: الصور والقواعد والإطارات المضمنة، والجزء 3: إنشاء الجداول في HTML، إعداد: ',
+      'Placed on the very first line before any HTML tag, the doctype instructs the web browser which HTML version the document uses. Declaring ': 'يوضع إعلان نوع المستند في السطر الأول قبل أي وسم HTML، ويخبر المتصفح بإصدار HTML المستخدم. إن كتابة ',
+      ' introduces the page’s structure to the browser.': ' يعرّف المتصفح ببنية الصفحة.',
+      'Heading Level 1 (Primary Title)': 'العنوان من المستوى 1 (العنوان الرئيسي)',
+      'Heading Level 2 (Major Section)': 'العنوان من المستوى 2 (قسم رئيسي)',
+      'Heading Level 3 (Subsection)': 'العنوان من المستوى 3 (قسم فرعي)',
+      'Heading Level 4': 'العنوان من المستوى 4',
+      'Heading Level 5': 'العنوان من المستوى 5',
+      'Heading Level 6 (Smallest)': 'العنوان من المستوى 6 (الأصغر)',
+      'A centered paragraph using the legacy align attribute.': 'فقرة في الوسط باستخدام سمة align القديمة.',
+      'Multiple elements wrapped in ': 'عدة عناصر داخل ',
+      'Important notice:': 'ملاحظة مهمة:',
+      'visual bold': 'غامق بصريًا',
+      'semantic importance': 'أهمية دلالية',
+      'technical term': 'مصطلح تقني',
+      'spoken emphasis': 'تأكيد عند القراءة',
+      'Additional styles: ': 'تنسيقات إضافية: ',
+      'underlined phrase': 'عبارة تحتها خط',
+      'discontinued price $40': 'السعر السابق $40',
+      ' now $25.': ' وأصبح الآن $25.',
+      'Science & Math: Water is H': 'العلوم والرياضيات: الماء هو H',
+      'Carbon Dioxide is CO': 'وثاني أكسيد الكربون هو CO',
+      'First line of the address.': 'السطر الأول من العنوان.',
+      'Second line forced immediately below with ': 'السطر الثاني يظهر مباشرة أسفل الأول باستخدام ',
+      'Third line using optional self-closing slash ': 'السطر الثالث يستخدم الشرطة المائلة الاختيارية للوسم ذاتي الإغلاق ',
+      'Non-breaking spaces keep numbers and units together: ': 'تحافظ المسافات غير القابلة للكسر على بقاء الأرقام والوحدات معًا: ',
+      'Reserved entities: ': 'كيانات محارف محجوزة: ',
+      'Embedded media frame (simulated offline interactive map/video box):': 'إطار وسائط مضمن (محاكاة لخريطة أو فيديو تفاعلي دون اتصال):',
+      'Embedded Iframe Content': 'محتوى إطار مضمن',
+      'Maps, video players, and audio streams render inside this isolated frame.': 'تُعرض الخرائط ومشغلات الفيديو وتدفقات الصوت داخل هذا الإطار المعزول.',
+      'Text flows neatly beside an image when ': 'ينساب النص بجانب الصورة عند استخدام ',
+      ' and ': ' و',
+      ' create horizontal breathing room around the graphic.': ' لإنشاء مساحة أفقية حول الصورة.',
+      'Stylised mountain landscape beneath a blue sky': 'منظر جبلي مرسوم بأسلوب فني تحت سماء زرقاء',
+      'HTML5 badge graphic': 'رسم شارة HTML5',
+      'Heading Level': 'العنوان من المستوى',
+      'First line of the address.': 'السطر الأول من العنوان.',
+      'Paragraphs': 'الفقرات',
+      'Text Formatting': 'تنسيق النص',
+      'Welcome to HTML5': 'مرحبًا بك في HTML5',
+      'This paragraph sits inside the ': 'تقع هذه الفقرة داخل عنصر ',
+      ' element and renders in the browser viewport.': ' وتظهر في مساحة عرض المتصفح.',
+      'My First Web Page': 'أول صفحة ويب لي',
+      'Course Overview — $0 Open Access': 'نظرة عامة على المقرر — وصول مجاني',
+      'Café Guide:': 'دليل المقهى:',
+      'Admission is ': 'رسوم الدخول ',
+      ' — encoded safely with UTF-8.': ' — مرمزة بأمان باستخدام UTF-8.',
+      'The doctype enables standards mode; ': 'يتيح إعلان نوع المستند وضع المعايير؛ ',
+      ' aids search indexing, screen readers, and spell checking. The browser displays ': ' يساعد في فهرسة البحث وقارئات الشاشة والتدقيق الإملائي. يعرض المتصفح محتوى ',
+      ' content and uses ': ' ويستخدم ',
+      ' for the tab label.': ' عنوانًا لعلامة التبويب.',
+      'Declaring UTF-8 inside ': 'يضمن إعلان UTF-8 داخل ',
+      ' ensures U.S. currency symbols ($), accented characters (é), and typographic dashes (—) render without corruption. Tags must close in reverse order of opening.': ' ظهور رموز العملة الأمريكية ($) والأحرف المشكولة (é) والشرطات الطباعية (—) دون تلف. يجب إغلاق الوسوم بعكس ترتيب فتحها.',
+      'The text inside ': 'النص الموجود داخل ',
+      '…</a> is the link anchor. Hover to preview the title tooltip. Clicking links inside this preview triggers a simulated navigation readout below.': '…</a> هو نص الرابط. مرر المؤشر لمعاينة التلميح، وانقر الروابط داخل المعاينة لعرض محاكاة التنقل أدناه.',
+      'The doctype enables standards mode': 'يتيح إعلان نوع المستند وضع المعايير',
+      'Example': 'مثال',
+      'Hello': 'مرحبًا',
+      'Title': 'العنوان',
+      'Web Page': 'صفحة ويب',
+      'Website': 'موقع إلكتروني',
+      'Static': 'ثابت',
+      'Dynamic': 'ديناميكي',
+      'Image': 'صورة',
+      'Text': 'النص',
+      'Link': 'رابط',
+      'List': 'قائمة',
+      'Table': 'جدول',
+      'Page': 'صفحة',
+      'The doctype enables standards mode; <html lang="en-US"> aids search indexing, screen readers, and spell checking. The browser displays <body> content and uses <title> for the tab label.': 'يتيح إعلان نوع المستند وضع المعايير؛ وتساعد <html lang="en-US"> في فهرسة البحث وقارئات الشاشة والتدقيق الإملائي. يعرض المتصفح محتوى <body> ويستخدم <title> لاسم علامة التبويب.',
+      'Declaring UTF-8 inside <head> ensures U.S. currency symbols ($), accented characters (é), and typographic dashes (—) render without corruption. Tags must close in reverse order of opening.': 'يضمن إعلان UTF-8 داخل <head> عرض رموز العملة الأمريكية ($) والأحرف المشكولة (é) والشرطات الطباعية (—) دون تلف. يجب إغلاق الوسوم بعكس ترتيب فتحها.',
+      'Headings create block-level line breaks with automatic size scaling from <h1> (largest) to <h6> (smallest). <hr> draws a thematic break using width, size, align, and noshade attributes.': 'تنشئ العناوين فواصل أسطر على مستوى الكتل، ويتدرج حجمها تلقائيًا من <h1> (الأكبر) إلى <h6> (الأصغر). يرسم <hr> فاصلًا موضوعيًا باستخدام سمات العرض والحجم والمحاذاة وnoshade.',
+      '<strong> and <em> carry semantic importance/emphasis for assistive tools, while <b> and <i> apply visual styling. <sup> and <sub> position exponents and chemical formulas.': 'يحمل <strong> و<em> معنى الأهمية والتأكيد للأدوات المساعدة، بينما يضيف <b> و<i> تنسيقًا بصريًا. ويستخدم <sup> و<sub> لعرض الأسس والصيغ الكيميائية.',
+      'HTML collapses multiple spaces into one; use &nbsp; for non-breaking spaces that keep units or names together. Use &lt; and &gt; to print angle brackets literally.': 'يختصر HTML المسافات المتعددة إلى مسافة واحدة؛ استخدم &nbsp; لمنع فصل الوحدات أو الأسماء. استخدم &lt; و&gt; لعرض الأقواس الزاوية كنص.',
+      'The text inside <a>…</a> is the link anchor. Hover to preview the title tooltip. Clicking links inside this preview triggers a simulated navigation readout below.': 'النص داخل <a>…</a> هو نص الرابط. مرر المؤشر لمعاينة تلميح العنوان، وانقر الروابط داخل المعاينة لعرض محاكاة التنقل أدناه.',
+      '<img> is self-closing. Specify width and height in pixels to prevent layout shift, and always write descriptive alt text. Toggle "Simulate Images Off" above to test the alt fallback.': 'وسم <img> ذاتي الإغلاق. حدد العرض والارتفاع بالبكسل لتجنب تحرك التخطيط، واكتب دائمًا نصًا وصفيًا في alt. فعّل "محاكاة تعطيل الصور" أعلاه لاختبار النص البديل.',
+      'Web services for video, audio, and interactive maps provide <iframe> embed snippets. Always supply a descriptive title attribute for screen-reader accessibility.': 'توفر خدمات الويب للفيديو والصوت والخرائط التفاعلية مقتطفات تضمين باستخدام <iframe>. أضف دائمًا سمة title وصفية لتسهيل الوصول لقارئات الشاشة.',
+      'Change the sequence type (decimal, uppercase/lowercase letters, Roman numerals) and starting index above to watch both the HTML code and rendered list update live.': 'غيّر نوع التسلسل (أرقام عشرية أو أحرف كبيرة/صغيرة أو أرقام رومانية) ورقم البداية أعلاه لمشاهدة تحديث كود HTML والقائمة المعروضة مباشرة.',
+      'Use <ul> when item order does not matter, and <dl> (with <dt> term and <dd> description pairs) for glossaries and technical definitions.': 'استخدم <ul> عندما لا يهم ترتيب العناصر، واستخدم <dl> مع أزواج المصطلح <dt> والوصف <dd> لإنشاء المسارد والتعريفات التقنية.',
+      'A nested sub-list must sit inside an opening <li> and closing </li> of its parent list—never directly between two <li> siblings.': 'يجب وضع القائمة الفرعية المتداخلة داخل وسم <li> مفتوح ومغلق للقائمة الأم، وليس مباشرة بين عنصرين شقيقين من <li>.',
+      'cellpadding controls inner space between cell content and borders; cellspacing controls the gap between neighboring cells. Header cells (<th>) are bold and centered automatically.': 'تتحكم cellpadding بالمسافة الداخلية بين محتوى الخلية وحدودها، وتتحكم cellspacing بالفراغ بين الخلايا المتجاورة. تظهر خلايا العناوين (<th>) عريضة وفي الوسط تلقائيًا.',
+      'Notice how Row 2 omits one cell because Row 1 spans 2 rows downwards (rowspan="2"), and Row 1 spans 2 columns across (colspan="2"). nowrap prevents line wrapping inside a cell.': 'لاحظ أن الصف الثاني لا يتضمن خلية لأن الصف الأول يمتد لأسفل عبر صفين (rowspan="2")، كما يمتد عبر عمودين (colspan="2"). تمنع nowrap التفاف النص داخل الخلية.',
+      'Root Container Element': 'عنصر الحاوية الجذر',
+      'Wraps the entire document and contains exactly two child sections: <head> and <body>. Adding the lang attribute specifies the primary human language of the page.': 'يحيط بالمستند بأكمله ويحتوي على قسمين فرعيين فقط: <head> و<body>. تحدد سمة lang اللغة الأساسية للصفحة.',
+      'Accessibility & indexing: Guides search engines, screen-reader pronunciation, and browser form spell checkers.': 'إمكانية الوصول والفهرسة: تساعد محركات البحث وقارئات الشاشة ومدققات الإملاء في نماذج المتصفح.',
+      'Document Header (Metadata)': 'رأس المستند (البيانات الوصفية)',
+      'Holds general information the browser needs to interpret and present the page—such as encoding, page title, and linked CSS style sheets. Nothing inside <head> appears directly inside the page body.': 'يحتوي على معلومات يحتاجها المتصفح لتفسير الصفحة وعرضها، مثل الترميز والعنوان وأوراق أنماط CSS المرتبطة. لا يظهر أي محتوى داخل <head> مباشرة في جسم الصفحة.',
+      'Rule: Keep visible paragraphs, headings, and images out of <head>; place them inside <body>.': 'قاعدة: أبقِ الفقرات والعناوين والصور الظاهرة خارج <head> وضعها داخل <body>.',
+      'Encoding & SEO Title': 'الترميز وعنوان تحسين البحث',
+      '<meta charset="UTF-8"> declares Unicode character encoding so punctuation and international characters display accurately. <title> sets the browser tab label and appears as the clickable headline in search engine results.': 'يحدد <meta charset="UTF-8"> ترميز Unicode لعرض علامات الترقيم والأحرف العالمية بدقة. يحدد <title> اسم علامة تبويب المتصفح ويظهر عنوانًا قابلًا للنقر في نتائج البحث.',
+      'SEO impact: Every page should have a concise, descriptive <title> inside <head>.': 'أثر تحسين البحث: يجب أن يكون لكل صفحة عنوان <title> موجز ووصفي داخل <head>.',
+      'Visible Page Content': 'محتوى الصفحة الظاهر',
+      'Encloses everything displayed to the visitor inside the browser viewport: headings, paragraphs, links, images, lists, tables, and embedded multimedia frames.': 'يحيط بكل ما يظهر للزائر داخل مساحة عرض المتصفح: العناوين والفقرات والروابط والصور والقوائم والجداول وإطارات الوسائط المضمنة.',
+      'Nesting order: All visible elements sit cleanly inside <body>…</body>.': 'ترتيب التداخل: توضع جميع العناصر الظاهرة داخل <body>…</body>.',
+      'Both source and destination are the same file in the same directory.': 'الملف المصدر والملف الهدف هما الملف نفسه في المجلد نفسه.',
+      'Stays at the current level or descends into subfolder(s): ': 'يبقى في المستوى الحالي أو ينتقل إلى مجلد فرعي: ',
+      'Uses ': 'يستخدم ',
+      ' parent step(s) ("../") to navigate up the directory tree before locating ': ' خطوة إلى المجلد الأعلى ("../") قبل الوصول إلى ',
+      'Large images noticeably increase page loading time, causing visitors to leave if a page stalls.': 'تزيد الصور الكبيرة وقت تحميل الصفحة، وقد يغادر الزوار إذا توقف التحميل.',
+      'JPEG': 'JPEG',
+      'GIF': 'GIF',
+      'Page display controls': 'عناصر التحكم بعرض الصفحة',
+      'HTML document structure nodes': 'عقد بنية مستند HTML',
+      'Playground starter templates': 'قوالب بدء المختبر',
+      'Playground layout mode': 'طريقة عرض المختبر',
+      'Interactive HTML Playground Output': 'مخرجات مختبر HTML التفاعلي',
+      'Rendered output for ': 'المخرجات المعروضة لـ ',
+      'Comparison view mode for ': 'طريقة المقارنة لـ ',
+      'HTML Output': 'مخرجات HTML',
+      'Browser Tab: Loading…': 'علامة تبويب المتصفح: جارٍ التحميل…',
+      'DOCTYPE OK': 'DOCTYPE صحيح',
+      'Missing <!DOCTYPE html>': 'إعلان <!DOCTYPE html> مفقود',
+      'lang attr OK': 'سمة lang صحيحة',
+      'Tip: add lang="en-US" to <html>': 'نصيحة: أضف lang="en-US" إلى <html>',
+      'UTF-8 OK': 'UTF-8 صحيح',
+      'Tip: add <meta charset="UTF-8">': 'نصيحة: أضف <meta charset="UTF-8">',
+      '<img> missing alt attribute': 'سمة alt مفقودة في <img>',
+      'Image alt OK': 'سمة alt للصورة صحيحة',
+      'Image alt': 'النص البديل للصورة',
+      'characters': 'محارف',
+      'lines': 'أسطر',
+      'HTML5 Starter Page': 'صفحة HTML5 أولية',
+      'Text Formatting & Entities': 'تنسيق النص والكيانات',
+      'Navigation & Graphics': 'التنقل والرسومات',
+      'HTML Lists & Definitions': 'قوائم HTML والتعريفات',
+      'HTML Merged Table': 'جدول HTML بخلايا مدمجة',
+      'Ordered Sequence (Roman)': 'تسلسل مرتب (أرقام رومانية)',
+      'Tables & Merging': 'الجداول والدمج',
+      'Current Page': 'الصفحة الحالية',
+      'Navigate to ': 'انتقل إلى ',
+      'root / index.html (Homepage)': 'الجذر / index.html (الصفحة الرئيسية)',
+      'root / internal_page / page2.html': 'الجذر / internal_page / page2.html',
+      'root / internal_page / other_subdirectories / detail.html': 'الجذر / internal_page / other_subdirectories / detail.html',
+      'Same folder: page2.html': 'المجلد نفسه: page2.html',
+      'web page': 'صفحة ويب',
+      'website': 'موقع إلكتروني',
+      'static website': 'موقع إلكتروني ثابت',
+      'dynamic website': 'موقع إلكتروني ديناميكي',
+      'web server': 'خادم ويب',
+      'browser': 'متصفح',
+      'search engine': 'محرك بحث',
+      'FTP client': 'عميل FTP',
+      'attributes': 'السمات',
+      'tags': 'الوسوم',
+      'markup': 'الترميز',
+      'code editor': 'محرر أكواد',
+      'Bold styling can use ': 'يمكن تطبيق التنسيق العريض باستخدام ',
+      'Italic text uses ': 'يستخدم النص المائل ',
+      'Water is H': 'الماء هو H',
+      'Title': 'العنوان',
+      'Course Assessment': 'تقييم المقرر',
+      'a blue sky': 'سماء زرقاء',
+      'Campus Location Mini-Map': 'خريطة مصغرة لموقع الحرم الجامعي',
+      'Documents': 'المستندات',
+      'Homepage': 'الصفحة الرئيسية',
+      'Up one folder': 'اصعد مجلدًا واحدًا',
+      'Return up': 'ارجع إلى الأعلى',
+      'Multiple headings at the same level (for instance several ': 'يمكن استخدام عدة عناوين في المستوى نفسه (مثل عدة عناوين ',
+      ' subheadings) are completely valid, but never place a heading tag inside a paragraph (': ' فرعية)، لكن لا تضع وسم عنوان داخل فقرة (',
+      ') or a paragraph inside a heading. Legacy attributes such as ': ') أو فقرة داخل عنوان. تظهر سمات قديمة مثل ',
+      ' and the ': ' والوسم ',
+      ' tag appear in older pages, while modern HTML5 favours CSS ': ' في الصفحات القديمة، بينما تفضل HTML5 الحديثة استخدام CSS ',
+      'Combining red, green, and blue channels from 0 to 255 produces over 16 million colors (256 × 256 × 256). Select a background and text color below—remember the source rule: poor pairings such as red text on a blue background are difficult to read.': 'ينتج عن دمج قنوات الأحمر والأخضر والأزرق بقيم من 0 إلى 255 أكثر من 16 مليون لون (256 × 256 × 256). اختر لون الخلفية والنص أدناه، وتذكر أن التركيبات الضعيفة مثل النص الأحمر على خلفية زرقاء تصعّب القراءة.',
+      'Choose your current page and target page within a site’s root folder to see whether you descend into subfolders or navigate upwards with ': 'اختر صفحتك الحالية والصفحة المقصودة داخل المجلد الجذر للموقع لمعرفة ما إذا كنت ستنتقل إلى مجلد فرعي أو إلى مجلد أعلى باستخدام ',
+      'Large images noticeably increase page loading time, causing visitors to leave if a page stalls. Use ': 'تزيد الصور الكبيرة وقت تحميل الصفحة، وقد يغادر الزوار إذا توقف التحميل. استخدم ',
+      ' for photographs to keep file sizes small, and ': ' للصور الفوتوغرافية لتقليل حجم الملفات، واستخدم ',
+      ' for simple animated graphics. Always include a descriptive ': ' للرسوم المتحركة البسيطة. أضف دائمًا سمة ',
+      ' attribute for screen readers and browsers with images turned off.': ' وصفية لقارئات الشاشة والمتصفحات التي لا تعرض الصور.',
+      'Tables organize structured information into horizontal rows (': 'تنظم الجداول المعلومات في صفوف أفقية (',
+      ') and vertical cells (': ') وخلايا عمودية (',
+      ' for data, left-aligned by default; ': ' للبيانات وتكون محاذاة إلى اليسار افتراضيًا، و',
+      ' for headers, bold and centered by default), crowned by an optional ': ' للعناوين وتكون عريضة وفي الوسط افتراضيًا)، مع عنوان اختياري ',
+      ' title.': '.',
+      'Every row should normally contain the same total number of cells. When merging columns with ': 'ينبغي أن يحتوي كل صف عادةً على العدد نفسه من الخلايا. عند دمج الأعمدة باستخدام ',
+      ' or rows with ': ' أو الصفوف باستخدام ',
+      ', sketch your grid on paper first so you remember which subsequent cells are absorbed by the span and omit their redundant ': '، ارسم الجدول على الورق أولًا لتتذكر الخلايا التي يشملها الدمج وتحذف وسوم ',
+      ' tags.': ' الزائدة.',
+      'The text inside ': 'النص الموجود داخل ',
+      '…</a> is the link anchor. Hover to preview the title tooltip. Clicking links inside this preview triggers a simulated navigation readout below.': '…</a> هو نص الرابط. مرر المؤشر لمعاينة التلميح، وانقر الروابط داخل المعاينة لعرض محاكاة التنقل أدناه.',
+      'Text flows neatly beside an image when ': 'ينساب النص بجانب الصورة عند استخدام ',
+      'A web page': 'صفحة ويب',
+      'A website': 'موقع إلكتروني',
+      'Server': 'الخادم',
+      'Browser': 'المتصفح',
+      'Search Engine': 'محرك البحث',
+      'Editors': 'المحررات',
+      'Relative path': 'المسار النسبي',
+      'External Link': 'رابط خارجي',
+      'Internal Link': 'رابط داخلي',
+      'Paragraph': 'فقرة',
+      'Heading': 'عنوان',
+      'Image Formats': 'تنسيقات الصور',
+      'Page Speed': 'سرعة الصفحة',
+      'Web Deployment': 'نشر الموقع',
+      'Document Skeleton': 'الهيكل الأساسي للمستند',
+      'Sample Heading': 'عنوان تجريبي',
+      'Body Legibility Check': 'اختبار وضوح النص',
+      'HTML Source': 'مصدر HTML',
+      'Source': 'المصدر',
+      'Destination': 'الوجهة',
+      'Structure': 'البنية',
+      'begin': 'ابدأ',
+      'End': 'النهاية',
+      'Example Domain': 'نطاق المثال',
+      'Visit Example Domain': 'زيارة نطاق المثال',
+      'External RFC placeholder': 'عنصر نائب لرابط RFC خارجي',
+      'Campus Location Mini-Map': 'خريطة مصغرة لموقع الحرم الجامعي',
+      'JPEG / Vector Sample (320x180)': 'JPEG / عينة متجهية (320×180)',
+      '120 x 90 px': '120 × 90 بكسل',
+      'Up one folder (../index.html)': 'اصعد مجلدًا واحدًا (../index.html)',
+      'A computer that hosts website files and serves them on request.': 'حاسوب يستضيف ملفات الموقع ويقدمها عند الطلب.',
+      'Software that reads HTML tags and displays the interpreted page.': 'برنامج يقرأ وسوم HTML ويعرض الصفحة بعد تفسيرها.',
+      'Chapter 06 · Interactive Sandbox': 'الفصل 06 · بيئة تفاعلية',
+      ' and ': ' و'
+    };
+
+    const TRANSLATION_ENTRIES = Object.keys(ARABIC_TRANSLATIONS).sort(function (a, b) {
+      return b.length - a.length;
+    });
+
+    function translateText(text, language) {
+      return TRANSLATION_ENTRIES.reduce(function (result, english) {
+        const translated = language === 'ar'
+          ? ARABIC_TRANSLATIONS[english]
+          : english;
+        const source = language === 'ar' ? english : ARABIC_TRANSLATIONS[english];
+        if (language === 'ar' && /^[A-Za-z0-9]+(?:[ -][A-Za-z0-9]+)*$/.test(source)) {
+          const escaped = source.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+          return result.replace(new RegExp('\\b' + escaped + '\\b', 'g'), translated);
+        }
+        return result.split(source).join(translated);
+      }, text);
+    }
+
+    function translateSampleMarkup(markup, language) {
+      [SAMPLE_SVG_LANDSCAPE, SAMPLE_SVG_BADGE].forEach(function (imageData) {
+        const prefix = 'data:image/svg+xml;utf8,';
+        const svg = decodeURIComponent(imageData.slice(prefix.length));
+        const localizedImageData = prefix + encodeURIComponent(svg.replace(/>([^<>]+)</g, function (match, content) {
+          return '>' + translateText(content, language) + '<';
+        }));
+        markup = language === 'ar'
+          ? markup.split(imageData).join(localizedImageData)
+          : markup.split(localizedImageData).join(imageData);
+      });
+
+      return markup
+        .replace(/>([^<>]+)</g, function (match, content) {
+          return '>' + translateText(content, language) + '<';
+        })
+        .replace(/\b(alt|title|placeholder)=("|')([^"']*)\2/gi, function (match, name, quote, value) {
+          return name + '=' + quote + translateText(value, language) + quote;
+        })
+        .replace(/\bsrcdoc=(")([\s\S]*?)\1/gi, function (match, quote, value) {
+          return 'srcdoc=' + quote + translateSampleMarkup(value, language) + quote;
+        });
+    }
+
+    function translateTextNode(node, language) {
+      if (node.parentElement && /^(SCRIPT|STYLE)$/i.test(node.parentElement.tagName)) return;
+      if (!textNodeOriginals.has(node)) textNodeOriginals.set(node, node.nodeValue);
+      const source = textNodeOriginals.get(node);
+      const translated = translateText(source, language);
+      if (node.nodeValue !== translated) node.nodeValue = translated;
+    }
+
+    function translateDom(root, language) {
+      if (!root) return;
+      if (root.nodeType === Node.TEXT_NODE) {
+        translateTextNode(root, language);
+        return;
+      }
+
+      if (root.nodeType === Node.ELEMENT_NODE) {
+        ['aria-label', 'title', 'placeholder'].forEach(function (name) {
+          if (!root.hasAttribute(name)) return;
+          let originals = attributeOriginals.get(root);
+          if (!originals) {
+            originals = {};
+            attributeOriginals.set(root, originals);
+          }
+          if (!Object.prototype.hasOwnProperty.call(originals, name)) {
+            originals[name] = root.getAttribute(name);
+          }
+          root.setAttribute(name, translateText(originals[name], language));
+        });
+      }
+
+      const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+      let node;
+      while ((node = walker.nextNode())) {
+        translateTextNode(node, language);
+      }
+    }
+
+    function translatePageContent(language) {
+      currentLanguage = language;
+      document.documentElement.lang = language === 'ar' ? 'ar' : 'en-US';
+      document.documentElement.dir = language === 'ar' ? 'rtl' : 'ltr';
+      document.title = language === 'ar' ? 'دليل لغة HTML' : 'HTML Language';
+      document.getElementById('language-ar-btn').setAttribute('aria-pressed', String(language === 'ar'));
+      document.getElementById('language-en-btn').setAttribute('aria-pressed', String(language === 'en'));
+      translateDom(document.body, language);
+
+      document.querySelectorAll('.example-card').forEach(function (card) {
+        const editor = card.querySelector('.inline-editor');
+        const code = card.querySelector('.code-pre');
+        const frame = card.querySelector('.preview-frame');
+        if (!editor || !code) return;
+        editor.value = translateSampleMarkup(editor.value, language);
+        code.innerHTML = '<code>' + highlightHtmlCode(editor.value) + '</code>';
+        const example = getExampleById(card.id);
+        if (frame) {
+          frame.srcdoc = buildPreviewDoc(editor.value, example && example.hasAltToggle
+            ? { simulateAltOff: appState.altSimulated }
+            : {});
+        }
+      });
+
+      const playgroundEditor = document.getElementById('playground-editor');
+      if (playgroundEditor) {
+        playgroundEditor.value = translateSampleMarkup(playgroundEditor.value, language);
+        renderPlayground();
+      }
+
+      document.querySelectorAll('iframe').forEach(function (frame) {
+        if (frame.contentDocument) translateDom(frame.contentDocument.body, language);
+      });
+
+      const themeButton = document.getElementById('theme-toggle-btn');
+      if (themeButton) {
+        const isDark = document.documentElement.dataset.theme === 'dark';
+        themeButton.textContent = language === 'ar'
+          ? (isDark ? 'الوضع الفاتح' : 'الوضع الداكن')
+          : (isDark ? 'Light mode' : 'Dark mode');
+      }
+    }
+
+    function setPageLanguage(language, persist) {
+      const targetLanguage = language === 'ar' ? 'ar' : 'en';
+      translatePageContent(targetLanguage);
+      if (persist !== false) localStorage.setItem('htmlExplorerLanguage', targetLanguage);
+    }
+
+    function observeDynamicText() {
+      const observer = new MutationObserver(function (mutations) {
+        mutations.forEach(function (mutation) {
+          mutation.addedNodes.forEach(function (node) {
+            translateDom(node, currentLanguage);
+          });
+        });
+      });
+      observer.observe(document.body, { childList: true, subtree: true });
+    }
+
+    function setTheme(theme, persist) {
+      const isDark = theme === 'dark';
+      document.documentElement.dataset.theme = isDark ? 'dark' : 'light';
+      const button = document.getElementById('theme-toggle-btn');
+      if (button) {
+        button.textContent = currentLanguage === 'ar'
+          ? (isDark ? 'الوضع الفاتح' : 'الوضع الداكن')
+          : (isDark ? 'Light mode' : 'Dark mode');
+        button.setAttribute('aria-pressed', String(isDark));
+      }
+      if (persist !== false) localStorage.setItem('htmlExplorerTheme', isDark ? 'dark' : 'light');
+    }
+
+    function toggleTheme() {
+      setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
+    }
+
+    function initializePageControls() {
+      setTheme(localStorage.getItem('htmlExplorerTheme') === 'dark' ? 'dark' : 'light', false);
+      currentLanguage = localStorage.getItem('htmlExplorerLanguage') === 'ar' ? 'ar' : 'en';
+    }
+
     async function initApp() {
+      initializePageControls();
       renderExamples();
       updateRelativePathLab();
       updateColourLabPreview();
@@ -3034,6 +3830,8 @@ ${processed}
       syncReviewedButtons();
       updateProgressUI();
       renderPlayground();
+      observeDynamicText();
+      setPageLanguage(currentLanguage, false);
 
       if (typeof notebookApi.notifyAppReady === 'function') {
         notebookApi.notifyAppReady();
